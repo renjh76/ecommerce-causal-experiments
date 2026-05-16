@@ -1,0 +1,114 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecommerce-causal-experiments"
+version = "0.1.0"
+description = "Causal Inference + A/B Testing + Uplift Modeling + LLM applied to E-commerce User Research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Portfolio Author" }]
+keywords = [
+    "causal-inference",
+    "ab-testing",
+    "uplift-modeling",
+    "llm",
+    "ecommerce",
+    "user-research",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/<your-username>/ecommerce-causal-experiments"
+Issues  = "https://github.com/<your-username>/ecommerce-causal-experiments/issues"
+
+# ===============================================
+# Ruff —— 极速 Python linter
+# ===============================================
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [
+    ".venv",
+    "build",
+    "dist",
+    "data",
+    "figures",
+    "reports/_build",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "N",   # naming
+]
+ignore = [
+    "E501",  # line too long(交给 black)
+    "N802",  # 函数名允许包含数字(脚本 01_xxx 等)
+    "N999",  # 模块名允许 01_xxx
+    "N803",  # 允许 ML 惯例参数名(X_train 等大写)
+    "N806",  # 允许 ML 惯例局部变量名(X, X_test 等大写)
+    "B007",  # 允许未使用的循环控制变量(语义清晰优先)
+    "B905",  # zip() 无需强制 strict=(兼容老 Python)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401", "F811"]
+"src/0*_*.py" = ["N999"]
+"main.py" = ["E402"]        # sys.path 注入后再 import,顺序合理
+"app/app.py" = ["E402"]     # 同上
+
+# ===============================================
+# Black —— 代码格式化
+# ===============================================
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  \.venv
+  | build
+  | dist
+  | data
+  | figures
+)/
+'''
+
+# ===============================================
+# pytest 配置
+# ===============================================
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks tests requiring external services (Kaggle / Anthropic API)",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+omit = ["tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

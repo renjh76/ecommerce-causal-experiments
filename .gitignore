@@ -1,0 +1,120 @@
+# ===============================================
+# Python
+# ===============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===============================================
+# 虚拟环境 / Virtual Environments
+# ===============================================
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.local
+
+# ===============================================
+# Jupyter Notebook
+# ===============================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ===============================================
+# IDE / Editor
+# ===============================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===============================================
+# Testing & Coverage
+# ===============================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ===============================================
+# 数据文件 / Data Files (不入仓库)
+# ===============================================
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.zip
+data/raw/*.parquet
+data/processed/*.parquet
+data/processed/*.csv
+data/processed/*.json
+data/processed/*.html
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ===============================================
+# 输出产物 / Outputs
+# ===============================================
+figures/*.png
+figures/*.jpg
+figures/*.svg
+figures/*.html
+!figures/.gitkeep
+reports/*.html
+reports/_build/
+
+# ===============================================
+# Kaggle 凭证 / Credentials
+# ===============================================
+kaggle.json
+.kaggle/
+
+# ===============================================
+# 日志 / Logs
+# ===============================================
+*.log
+logs/
+
+# ===============================================
+# OS
+# ===============================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===============================================
+# Ruff / Black 缓存
+# ===============================================
+.ruff_cache/
+.mypy_cache/
+
+# ===============================================
+# Streamlit
+# ===============================================
+.streamlit/secrets.toml
